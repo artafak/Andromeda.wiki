@@ -14,7 +14,7 @@ Site officiel : [https://github.com/curl/curl](https://github.com/curl/curl)
 **HTTP/s: obtain protocol headers from server**
 `curl –-head http://www.example.fr`
 
-**HTTP/s: download a file  **
+**HTTP/s: download a file**
 `curl –o myfile.xxx http://example.org/file.xxx`
 
 **HTTP/s: Follow redirects**
@@ -23,63 +23,64 @@ Site officiel : [https://github.com/curl/curl](https://github.com/curl/curl)
 **HTTP/s: ignore SSL errors**
 `curl -k https://example.com` -> **-k** flag to ignore SSL errors
 
-**HTTP/s: Authentication + download  **
+**HTTP/s: Authentication + download**
 `curl http://admin:Passw0rd@sub.example.org/file.xxx`
 
 **HTTP/s: Separate the sending of a header and a GET message**
 `curl –l http://www.site.org/ --next www.example.org/` (_example:_ `curl -d user=admin http://www.example.org/post.cgi --next http://www.site.org/page.html`)   
 
-**HTTP/s: send a GET request (used to retrieve data from a server)   **
+**HTTP/s: send a GET request (used to retrieve data from a server)**
 `curl -X GET https://example.com`  
 
-**HTTP/s: send a POST request (used to submit data to a server)   **
+**HTTP/s: send a POST request (used to submit data to a server)**
 `curl -X POST -d "username=admin&password=password" https://example.com/login`   
 
-**HTTP/s: send a PUT request (used to update data on a server)    **
+**HTTP/s: send a PUT request (used to update data on a server)**
 `curl -X PUT -d "new_password=12345" https://example.com/users/1` : _This will send a PUT request to the example.com server and update the password of the user with ID 1._     
 
-**HTTP/s: send a DELETE request (used to delete data on a server)   **
+**HTTP/s: send a DELETE request (used to delete data on a server)**
 `curl -X DELETE https://example.com/users/1` : _This will send a DELETE request to the example.com server and delete the user with ID 1._   
 
-**HTTP/s: send a custom HTTP headers   **
+**HTTP/s: send a custom HTTP headers**
 `curl -H "Authorization: Bearer token" https://example.com/api`  : _This will set the Authorization header to “Bearer token” for the API request._    
 
-**HTTP/s: Send a custom User-Agent   **
+**HTTP/s: Send a custom User-Agent**
 `curl -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3" https://example.com` 
 
-**HTTP/s: Password spraying     **
+**HTTP/s: Password spraying**
 `curl -u '<username>:<password>' http://example.com/`   
 
-**HTTP/s: Testing API endpoints   **
+**HTTP/s: Testing API endpoints**
 `curl -X GET -H 'Authorization: Bearer token' https://example.com/api`   
 
-**HTTP/s: Get the status code as response     **
+**HTTP/s: Get the status code as response**
 `curl -I -s -o /dev/null -w "%{http_code}" https://example.com/`   
 
-**HTTP/s: Only get the headers as a response   **
+**HTTP/s: Only get the headers as a response**
 `curl -v -I  https://example.com/`  
 
-**Get information about an IP    **
+**Get information about an IP**
 `curl  ipinfo.io/<ip>`   
 
 
 
-**SSH : Authentication with key  **
+**SSH : Authentication with key**
 `curl –u "admin:pa$$word" --key ~/.ssh/id_rsa --pubkey ~/.ssh/id_rsa.pub scp://sub.example.org`
 
 
 
-**FTP : Authentication + download **
+**FTP : Authentication + download**
 `curl ftp://admin:pa$$word@ftp.example.org:21/file.xxx`
 
-**FTP : Authentication + upload **
+**FTP : Authentication + upload**
 `curl –u admin:FTPPa$$word –T file.xxx ftp://ftp.example.org/`
 
-**FTP + SSL : Authentication + download   **
+**FTP + SSL : Authentication + download**
 `curl --ftp-ssl –u admin:pa$$word ftp://example.org:21/fichier.xxx`
 
-**SMTP: Send mail **
+**SMTP: Send mail**
 `curl --mail-from bob@othersite.org --mail-rcpt alice@site.org smtp://srv-mail.example.org` 
+
 
 ## Specific arguments  
    
