@@ -36,13 +36,16 @@ Site officiel : [https://github.com/curl/curl](https://github.com/curl/curl)
 `curl -X POST -d "username=admin&password=password" https://example.com/login`   
 
 **HTTP/s: send a PUT request (used to update data on a server)**
-`curl -X PUT -d "new_password=12345" https://example.com/users/1` : _This will send a PUT request to the example.com server and update the password of the user with ID 1._     
+`curl -X PUT -d "new_password=12345" https://example.com/users/1`   
+_This will send a PUT request to the example.com server and update the password of the user with ID 1._     
 
 **HTTP/s: send a DELETE request (used to delete data on a server)**
-`curl -X DELETE https://example.com/users/1` : _This will send a DELETE request to the example.com server and delete the user with ID 1._   
+`curl -X DELETE https://example.com/users/1`  
+_This will send a DELETE request to the example.com server and delete the user with ID 1._   
 
 **HTTP/s: send a custom HTTP headers**
-`curl -H "Authorization: Bearer token" https://example.com/api`  : _This will set the Authorization header to “Bearer token” for the API request._    
+`curl -H "Authorization: Bearer token" https://example.com/api`  
+_This will set the Authorization header to “Bearer token” for the API request._    
 
 **HTTP/s: Send a custom User-Agent**
 `curl -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3" https://example.com` 
