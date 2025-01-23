@@ -1,9 +1,24 @@
-# cURL (
+# SCP (Secure CoPy)
+La commande scp permet de transférer de façon sécurisée (à travers SSH) des fichiers vers (ou depuis) une machine distante  
+_NB : Nécessite que SSH soit activé sur la machine distante_  
+ 
+**Transfert vers une machine distante**  
+format : _scp fichier.xyz utilisateur@ip_machine_distante:/chemin/de/destination/fichier.xyz_  
+`scp file1 user@192.168.1.10:~/var/www/file1copied`
+
+**Transfert depuis une machine distante**  
+format : _scp utilisateur@ip_machine_distante:/emplacement/distant/du/fichier.xyz /emplacement/local/pourle/fichier.xyz_  
+`scp user@192.168.1.10:/var/fichier.xyz .`  
+_le "**.**" indiquera de copier le fichier dans le dossier actuel_ 
+
+
+
+# cURL
 cURL est un outil de ligne de commande utilisé pour transférer des données entre des serveurs et des clients 
 Site officiel : [https://github.com/curl/curl](https://github.com/curl/curl)
 
 
-## Commands
+### Commands
 
 **HTTP/s: file download**
 `curl -O https://example.org/malfile.exe`
@@ -85,7 +100,7 @@ _This will set the Authorization header to “Bearer token” for the API reques
 `curl --mail-from bob@othersite.org --mail-rcpt alice@site.org smtp://srv-mail.example.org` 
 
 
-## Specific arguments  
+### Specific arguments  
    
 `-v` : verbose/debug mode  
 `-C`: resume download (_example:_`curl -C - -O https://example.com/large_file.iso`)   
