@@ -1,4 +1,15 @@
 
+### Préparer une clé usb d'installation Windows 11  
+#### Avec l'outil Microsoft   
+* Télécharger l'outil [Media Creation Tool](https://go.microsoft.com/fwlink/?linkid=2156295)  
+
+#### Avec Ventoy  
+* Télécharger [Ventoy](https://www.ventoy.net/en/download.html)  
+* Télécharger l'ISO de Windows 11 [Win11_24H2_French_x64.iso](https://wid.lecrabeinfo.net/?file=Win11_24H2_French_x64)  
+
+### Téléchargement direct des ISO de Windows 11   
+sur [lecrabeinfo.net](https://lecrabeinfo.net/tutoriels/telecharger-iso-windows-11/)   
+
 ### Installer Windows 11 sans connexion réseau   
 
 Une fois sur cet écran   
