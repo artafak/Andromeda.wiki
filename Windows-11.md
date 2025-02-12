@@ -10,7 +10,8 @@ Une fois sur cet écran
 * Relancer l'installation (langue, clavier...)   
 * Maintenant, un bouton "Je n'ai pas Internet" s'affiche maintenant   
 
-![](https://www.it-connect.fr/wp-content-itc/uploads/2024/02/Windows-11-Je-nai-pas-Internet.jpg)
+![](https://www.it-connect.fr/wp-content-itc/uploads/2024/02/Windows-11-Je-nai-pas-Internet.jpg)   
+(source : [It-connect.fr](https://www.it-connect.fr/comment-installer-windows-11-sans-connexion-a-internet/))
 
 
 
@@ -27,8 +28,9 @@ Une fois sur cet écran
 ### Restaurer les menus contextuels modernes dans Windows 11   
 * Invite de commande (mode Administrateur)  
 * exécuter la commande : `reg.exe delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" /f`  
-* redémarrer 
+* redémarrer   
 
+(Source : [Microsoft](https://answers.microsoft.com/fr-fr/windows/forum/all/restaurer-lancien-menu-contextuel-du-clic-droit/d4e4b042-883d-4b3e-a6d1-6e60d7aed96f))   
 
 ***
 
@@ -36,6 +38,7 @@ Une fois sur cet écran
 
 * Ouvrir PowerShell en Administrateur   
 * exécuter la commande suivante : `& ([scriptblock]::Create((irm "https://debloat.raphi.re/")))`   
+
 (source : [Win11Debloat](https://github.com/Raphire/Win11Debloat))   
 
 
