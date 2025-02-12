@@ -4,11 +4,11 @@
 Une fois sur cet écran   
 ![](https://www.it-connect.fr/wp-content-itc/uploads/2024/02/Windows-11-Passer-etape-Il-est-temps-de-vous-connecter-a-un-reseau.jpg)
 
-Appuyez sur les touches "MAJ + F10" (SHIFT + F10)   
-Saisir la commande suivante : `OOBE\BYPASSNRO`
-L'ordinateur va redémarrer...   
-Relancer l'installation (langue, clavier...)   
-Maintenant, un bouton "Je n'ai pas Internet" s'affiche maintenant   
+* Appuyez sur les touches "MAJ + F10" (SHIFT + F10)   
+* Saisir la commande suivante : `OOBE\BYPASSNRO`
+* L'ordinateur va redémarrer...   
+* Relancer l'installation (langue, clavier...)   
+* Maintenant, un bouton "Je n'ai pas Internet" s'affiche maintenant   
 
 ![](https://www.it-connect.fr/wp-content-itc/uploads/2024/02/Windows-11-Je-nai-pas-Internet.jpg)
 
@@ -20,11 +20,22 @@ Maintenant, un bouton "Je n'ai pas Internet" s'affiche maintenant
 
 
 ### Restaurer l’ancien menu contextuel dans Windows 11    
-Invite de commande (mode Administrateur)  
-exécuter la commande : `reg.exe add "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" /f /ve`  
-redémarrer   
+* Invite de commande (mode Administrateur)  
+* exécuter la commande : `reg.exe add "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" /f /ve`  
+* redémarrer   
 
 ### Restaurer les menus contextuels modernes dans Windows 11   
-Invite de commande (mode Administrateur)  
-exécuter la commande : `reg.exe delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" /f`  
-redémarrer 
+* Invite de commande (mode Administrateur)  
+* exécuter la commande : `reg.exe delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" /f`  
+* redémarrer 
+
+
+***
+
+### Enlever les bloatwares Microsoft/tiers
+
+* Ouvrir PowerShell en Administrateur   
+* exécuter la commande suivante : `& ([scriptblock]::Create((irm "https://debloat.raphi.re/")))`   
+(source : [Win11Debloat](https://github.com/Raphire/Win11Debloat))   
+
+
