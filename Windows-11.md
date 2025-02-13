@@ -6,6 +6,13 @@
 #### Avec Ventoy  
 * Télécharger [Ventoy](https://www.ventoy.net/en/download.html)  
 * Télécharger l'ISO de Windows 11 [Win11_24H2_French_x64.iso](https://wid.lecrabeinfo.net/?file=Win11_24H2_French_x64)  
+/!\ Ventoy ne prend pas en charge le _secure boot_ ni l'UEFI  
+
+#### Avec Rufus   
+* Télécharger [Rufus](https://rufus.ie/downloads/)   
+* Télécharger l'ISO de Windows 11 [Win11_24H2_French_x64.iso](https://wid.lecrabeinfo.net/?file=Win11_24H2_French_x64)   
+* Suivre la procédure [ici](https://www.malekal.com/creer-une-cle-usb-installation-de-windows-11-avec-rufus/)   
+
 
 ### Téléchargement direct des ISO de Windows 11   
 sur [lecrabeinfo.net](https://lecrabeinfo.net/tutoriels/telecharger-iso-windows-11/)   
