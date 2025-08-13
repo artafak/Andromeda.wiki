@@ -15,7 +15,8 @@
 
 
 ### Téléchargement direct des ISO de Windows 11   
-sur [lecrabeinfo.net](https://lecrabeinfo.net/tutoriels/telecharger-iso-windows-11/)   
+sur [lecrabeinfo.net](https://lecrabeinfo.net/tutoriels/telecharger-iso-windows-11/) 
+sur [massgrave.dev](https://massgrave.dev/genuine-installation-media)  
 
 ### Installer Windows 11 sans connexion réseau   
 
@@ -59,4 +60,9 @@ Une fois sur cet écran
 
 (source : [Win11Debloat](https://github.com/Raphire/Win11Debloat))   
 
+### Activer Microsoft Windows 11 sans outils
 
+* Ouvrir PowerShell en Administrateur 
+* exécuter la commande suivante : `irm https://get.activated.win | iex`
+
+![](https://i.postimg.cc/WpyCH7K5/activate.png) 
