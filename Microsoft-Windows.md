@@ -106,3 +106,65 @@ Avant de pouvoir l’utiliser, vous devez activer l’accès.
 * Vérifiez que l'option **Autoriser les connexions d'assistance à distance vers cet ordinateur** est **cochée**
 
 ![](https://i.postimg.cc/4yjzXjGN/assistance.png)
+
+-----
+
+# Monter une partition Windows sous Linux
+
+Lister les disques et les partitions : `fdisk -l` 
+Monter un disque dans un point de montage : `mkdir /mnt/windows` puis `mount /dev/sda1 /mnt/windows`  
+Pour vérifier l'état d'une partition NTFS : `ntfsfix /dev/sdXY`  
+
+Si vous rencontrez un message d'erreur indiquant que la partition est en mode « hibernation » ou « démarrage rapide », vous devrez désactiver ces fonctionnalités dans Windows avant de tenter de monter la partition. Si vous ne pouvez pas démarrer Windows pour désactiver ces fonctionnalités, vous pouvez forcer le montage à l'aide de l' remove_hiberfileoption correspondante (à utiliser avec précaution, car cela pourrait entraîner une perte de données).
+`mount -o remove_hiberfile /dev/sda1 /mnt/windows`  
+
+
+
+# Réinitialiser le mot de passe d'un compte local avec la commande **chntpw**  
+
+- Utiliser un live CD ou une distribution Linux et booter dessus.   
+
+**Identifier la partition Windows** 
+- lister les partitions disponibles : `sudo fdisk -l`
+_en règle général, il faudra choisir la partition la plus grosse, c'est celle qui contient le système_ 
+
+![](https://i.ibb.co/Pvt4zmRW/1-selectionpartition.png) 
+
+
+**Créer un point de montage**
+- Créer un dossier pour le point de montage :  `sudo mkdir /mnt/windows`  
+- Monter la partition NTFS Windows dans _/mnt/windows_ :  `sudo mount /dev/sda1 /mnt/windows`  
+
+Si vous rencontrez un message d'erreur indiquant que la partition est en mode « _hibernation_ » ou « _démarrage rapide_ », vous devrez désactiver ces fonctionnalités dans Windows avant de tenter de monter la partition. Si vous ne pouvez pas démarrer Windows pour désactiver ces fonctionnalités, vous pouvez forcer le montage à l'aide de l'option _remove_hiberfile_ :  `sudo mount -o remove_hiberfile /dev/sda1 /mnt/windows`  
+
+Si vous avez ce message : _Windows is hibernated, refused to mount. Remount failed: Operation not permitted_  
+Utilisez la commande : `mount -t nfts-3g -o remove_hiberfile /dev/sdXY /media/Windows`  
+
+![](https://i.ibb.co/JFyH81Vw/2-mountpartition.png) 
+
+**Utiliser Chntpw pour réinitialiser le mot de passe**   
+
+- Accédez au répertoire SAM : la base de données SAM se trouve dans le répertoire **Windows\System32\config** de votre partition Windows. :  `cd /mnt/windows/Windows/System32/config`     
+- Exécuter Chntpw : `sudo chntpw -i SAM`   
+_Chntpw vous présentera un menu d'options._    
+
+Sélectionnez le compte utilisateur : Chntpw affichera la liste des comptes utilisateurs présents dans la base de données SAM. Identifiez le compte dont vous souhaitez réinitialiser le mot de passe et notez son RID (identifiant relatif).  
+
+Sélectionnez les options de réinitialisation du mot de passe  
+Vous disposez de plusieurs options pour réinitialiser votre mot de passe :   
+
+* Option 1 : **Effacer le mot de passe utilisateur** : C’est l’option la plus courante et recommandée. Elle supprime le mot de passe actuel et vous permet de vous connecter sans mot de passe. Windows vous invitera à créer un nouveau mot de passe lors de votre prochaine connexion.   
+* Option 2 : **Déverrouiller et activer le compte utilisateur** : Si le compte est désactivé ou verrouillé, cette option le déverrouillera et l’activera.    
+* Option 3 : **Promouvoir l’utilisateur au rang d’administrateur** : Cette option élève les privilèges de l’utilisateur au niveau d’administrateur. Utilisez cette option avec précaution, car elle peut engendrer des failles de sécurité.    
+
+Confirmez les modifications : Chntpw vous demandera de confirmer les modifications. Choisissez **yes** et appuyez sur Entrée.  
+
+Enregistrez les modifications : Chntpw vous invitera à enregistrer les modifications dans la base de données SAM. Tapez «**q**» pour quitter pour quitter, puis **y** « **reconfirmer** » pour enregistrer les modifications.  
+
+**Démontage de la partition Windows et redémarrage**   
+- Démontez la partition Windows :  `sudo umount /mnt/windows`      
+- Redémarrez votre ordinateur
+
+![](https://i.ibb.co/C5ZR9Rf2/3-changepwd.png)
+
+
